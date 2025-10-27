@@ -1,0 +1,75 @@
+import pandas as pd
+
+# Define the data
+data = {
+    "Radionuclide": [
+        "Th-227", "Th-228", "Th-230", "Th-232", "Th-234", "U-234", "U-235", "U-238",
+        "Ra-226", "Ra-228", "Pb-210", "Po-210", "Cs-137", "Rn-222", "K-40", "Pb-214", "Bi-214"
+    ],
+    "Parent": [
+        "Ac-227", "Ra-228", "U-234", "Primordial", "U-238", "U-238", "Primordial", "Primordial",
+        "U-238", "Th-232", "Rn-222", "Pb-210", "Fission Products", "Ra-226", "Primordial", "Rn-222", "Pb-214"
+    ],
+    "Decay Process": [
+        "$$^{227}Ac \\xrightarrow[\\alpha]{} ^{227}Th$$",
+        "$$^{228}Ra \\xrightarrow[\\beta^-]{} ^{228}Th$$",
+        "$$^{234}U \\xrightarrow[\\alpha]{} ^{230}Th$$",
+        "Not applicable",
+        "$$^{238}U \\xrightarrow[\\alpha]{} ^{234}Th$$",
+        "$$^{238}U \\xrightarrow[\\alpha]{} ^{234}U$$",
+        "Not applicable",
+        "Not applicable",
+        "$$^{230}Th \\xrightarrow[\\alpha]{} ^{226}Ra$$",
+        "$$^{232}Th \\xrightarrow[\\alpha]{} ^{228}Ra$$",
+        "$$^{222}Rn \\xrightarrow[\\alpha]{} ^{218}Po \\xrightarrow[\\alpha]{} ^{210}Pb$$",
+        "$$^{210}Pb \\xrightarrow[\\beta^-]{} ^{210}Bi \\xrightarrow[\\beta^-]{} ^{210}Po$$",
+        "$$^{235}U \\xrightarrow[\\text{fission}]{} ^{137}Cs$$",
+        "$$^{226}Ra \\xrightarrow[\\alpha]{} ^{222}Rn$$",
+        "Not applicable",
+        "$$^{222}Rn \\xrightarrow[\\alpha]{} ^{218}Po \\xrightarrow[\\alpha]{} ^{214}Pb$$",
+        "$$^{214}Pb \\xrightarrow[\\beta^-]{} ^{214}Bi$$"
+    ],
+    "Explanation": [
+        "Part of the Uranium-235 decay chain (Actinium series).",
+        "Part of the Thorium-232 decay chain.",
+        "Part of the Uranium-238 decay chain.",
+        "Naturally occurring primordial isotope.",
+        "Part of the Uranium-238 decay chain.",
+        "Part of the Uranium-238 decay chain.",
+        "Naturally occurring primordial isotope.",
+        "Naturally occurring primordial isotope.",
+        "Part of the Uranium-238 decay chain.",
+        "Part of the Thorium-232 decay chain.",
+        "Part of the Uranium-238 decay chain.",
+        "Part of the Uranium-238 decay chain.",
+        "Man-made radionuclide produced during nuclear fission in reactors or weapons.",
+        "Part of the Uranium-238 decay chain.",
+        "Naturally occurring primordial isotope.",
+        "Part of the Uranium-238 decay chain.",
+        "Part of the Uranium-238 decay chain."
+    ],
+    "Reference": [
+        "IAEA, NNDC", "IAEA, NNDC", "IAEA, NNDC", "IAEA, NNDC", "IAEA, NNDC", "IAEA, NNDC",
+        "IAEA, NNDC", "IAEA, NNDC", "IAEA, NNDC", "IAEA, NNDC", "IAEA, NNDC", "IAEA, NNDC",
+        "IAEA, NNDC", "IAEA, NNDC", "IAEA, NNDC", "IAEA, NNDC", "IAEA, NNDC"
+    ],
+    "Half-Life": [
+        "18.68 days", "1.91 years", "75,380 years", "14.05 billion years", "24.10 days",
+        "245,500 years", "703.8 million years", "4.468 billion years", "1,600 years",
+        "5.75 years", "22.3 years", "138.4 days", "30.17 years", "3.82 days",
+        "1.248 billion years", "26.8 minutes", "19.9 minutes"
+    ],
+    "Child Radionuclide": [
+        "Ra-223", "Ra-224", "Ra-226", "Ra-228", "Pa-234", "Th-230", "Th-231", "Th-234",
+        "Rn-222", "Th-228", "Bi-210", "Stable Pb-206", "Stable Ba-137m", "Po-218",
+        "Stable Ar-40", "Bi-214", "Po-214"
+    ]
+}
+
+# Create a DataFrame
+df = pd.DataFrame(data)
+
+# Export to Excel
+df.to_excel("Radionuclide_Data.xlsx", index=False)
+
+print("Table successfully exported to Radionuclide_Data.xlsx!")
